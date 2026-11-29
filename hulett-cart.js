@@ -237,15 +237,15 @@
   </label>
 
 </div>
-<label>Extra Glaze, Drizzle, Add-ins or Toppings (+$1 per loaf)</label>
+<label>Add extra of your loaf's finishing touch for 1.00 more</label>
 
 <div class="hub-checks">
 
   <label>
 
-    <input type="checkbox" id="hub-extra-topping">
+    <input type="checkbox" id="hub-extra-finishing touch">
 
-    Yes, add extra of my loaf's included topping
+    Yes, add extra of my loaf's included finishing touch
 
   </label>
 
