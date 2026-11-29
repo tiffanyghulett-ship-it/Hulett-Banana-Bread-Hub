@@ -237,7 +237,7 @@
   </label>
 
 </div>
-<label>Add extra of your loaf's finishing touch for 1.00 more</label>
+<label>Add extra of your loaf's finishing touch for $1.00 more</label>
 
 <div class="hub-checks">
 
