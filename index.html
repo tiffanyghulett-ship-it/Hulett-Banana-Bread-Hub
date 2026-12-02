@@ -15,7 +15,7 @@ section{padding:74px 0}.eyebrow{color:var(--gold);font-weight:700;font-size:.75r
 .hero-order-info{width:100%;height:auto;margin:20px auto 0}
 .menu{display:grid;grid-template-columns:repeat(5,minmax(270px,1fr));gap:20px;overflow-x:auto;padding-bottom:20px;scroll-snap-type:x mandatory}.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;scroll-snap-align:start;box-shadow:0 12px 30px rgba(64,42,20,.07)}.card img{height:250px;object-fit:cover}.body{padding:22px}.head{display:flex;justify-content:space-between;gap:12px}.card h3{font-size:2rem}.tag{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:right}.price{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);color:var(--muted)}.price strong{color:var(--ink)}
 .flavors{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.flavor,.info{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;text-align:center}.info{text-align:left}.info h3{font-size:2rem;margin-bottom:12px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gallery img{height:300px;object-fit:cover;border-radius:24px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gallery img{height:300px;object-fit:cover;border-radius:24px;border:2px solid var(--gold)}
 footer{padding:42px 0;border-top:1px solid var(--line);color:var(--muted)}.mobile{display:none;position:fixed;left:15px;right:15px;bottom:15px;z-index:30}
 @media(max-width:820px){.links a:not(.btn){display:none}.hero-grid,.story,.order-grid{grid-template-columns:1fr}.hero .photo{order:-1}.hero h1{font-size:3.7rem}.flavors{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr}.mobile{display:flex}body{padding-bottom:84px}}
 .links a:not(.btn){color:var(--gold)}
@@ -54,6 +54,7 @@ footer{padding:42px 0;border-top:1px solid var(--line);color:var(--muted)}.mobil
 #hulett-cart .cart-grid,.hulett-cart .cart-grid{align-items:stretch !important}
 #hulett-cart .cart-grid > *,.hulett-cart .cart-grid > *{height:100% !important;box-sizing:border-box !important}
 #hub-shop .hub-layout{grid-template-columns:1fr 1fr !important;align-items:stretch !important}
+.hub-layout > #order{grid-column:-2 / -1}
 #hub-shop .hub-layout > .hub-panel{width:100% !important;height:100% !important;box-sizing:border-box !important}
 @media(max-width:750px){#hub-shop .hub-layout{grid-template-columns:1fr !important}}
 </style>
@@ -198,19 +199,6 @@ section.hero {
     </div>
   </section>
 
-  <section id="story">
-    <div class="wrap story">
-      <div class="photo"><img src="chefhatlogo.PNG" alt="Sliced banana bread"></div>
-      <div>
-        <div class="eyebrow">Our Heritage</div>
-        <h2>Granny's Recipe, <span style="color:#B07A20; font-style:italic;">A Mother's Touch</span> &amp; A Daughter's Legacy</h2>
-        <p class="story-text-box">Every loaf starts with Granny's recipe and my Mother's touch—a recipe shared with love through our family for years. My mom was incredibly patient and genuinely devoted to teaching me everything step by step, ensuring I could carry on our family's recipe while preserving the love and tradition that has been passed down through generations. Over time, I decided to add my own signature touch — a sweet brown sugar glaze — while still staying true to the recipe and traditions that started it all. Our commiment to baking your bread fresh to order and with our simple ingredients will always remain a priority. This is more than banana bread to us here at Hulett Banana Bread Hub. It's a trasured family recipe, woven with memories, traditions and a little twist of my own. Don't split! Peel on over to our Facebook to see what seasonal loaves we're offering this month!
-If you've had the pleasure of trying our loaves, please help us earn Facebook reviews. We'd go bananas to hear what you 'loaved' about our homemade banana bread!</p>
-        <p class="story-closing">Whether you're buying a loaf for breakfast, dessert, a gift, or just because, I hope it brings comfort and happiness to your table.</p>
-      </div>
-    </div>
-  </section>
-
   <section id="menu" class="hub-menu">
     <img class="hub-banner" src="banner.PNG" alt="Hulett Banana Bread Hub logo">
     <div class="hub-inner">
@@ -273,7 +261,17 @@ If you've had the pleasure of trying our loaves, please help us earn Facebook re
     </div>
   </section>
 
+  <div class="wrap section-title">
+    <h2>Let's Bake Something <span class="gold">Beautiful</span></h2>
+  </div>
   <div id="build-your-loaf"></div>
+  <div class="wrap">
+    <div class="info" id="order">
+      <h3>Pickup &amp; Delivery</h3>
+      <p><strong>Pickup:</strong><br>Near Jefferson Paige Rd. Shreveport, Louisiana - The exact pickup location will be provided once the order has been confirmed and approved.<br></p>
+      <p><strong>Delivery:</strong><br>Shreveport &amp; Bossier City<br>+$5 delivery fee</p>
+    </div>
+  </div>
 
   <section id="facebook" style="padding:25px 20px;">
     <div class="info" style="max-width:600px; margin:0 auto; padding:25px 20px; text-align:center;">
@@ -283,30 +281,6 @@ If you've had the pleasure of trying our loaves, please help us earn Facebook re
     </div>
   </section>
 
-  <section id="order">
-    <div class="wrap">
-      <div class="section-title">
-        <div class="eyebrow">Ready to Order?</div>
-        <h2>Let's Bake Something <span class="gold">Beautiful</span></h2>
-      </div>
-      <div class="order-grid">
-        <div class="info">
-          <h3>Pickup &amp; Delivery</h3>
-          <p><strong>Pickup:</strong><br>Near Jefferson Paige Rd. Shreveport, Louisiana - The exact pickup location will be provided once the order has been confirmed and approved.<br></p>
-          <p><strong>Delivery:</strong><br>Shreveport &amp; Bossier City<br>+$5 delivery fee</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap order-grid">
-      <div class="info">
-        <h3>Allergens</h3>
-        <p>Contains wheat, eggs and soy. Some varietes contain tree nuts. Options without added nuts are available upon request. Please review individual product labeling for specific allergen information and contact us with any allergy concerns before ordering.</p>
-      </div>
-    </div>
-  </section>
   <section>
     <div class="wrap">
       <div class="section-title">
@@ -334,6 +308,19 @@ If you've had the pleasure of trying our loaves, please help us earn Facebook re
       </div>
     </div>
   </section>
+
+  <section id="story">
+    <div class="wrap story">
+      <div class="photo"><img src="chefhatlogo.PNG" alt="Sliced banana bread"></div>
+      <div>
+        <div class="eyebrow">Our Heritage</div>
+        <h2>Granny's Recipe, <span style="color:#B07A20; font-style:italic;">A Mother's Touch</span> &amp; A Daughter's Legacy</h2>
+        <p class="story-text-box">Every loaf starts with Granny's recipe and my Mother's touch—a recipe shared with love through our family for years. My mom was incredibly patient and genuinely devoted to teaching me everything step by step, ensuring I could carry on our family's recipe while preserving the love and tradition that has been passed down through generations. Over time, I decided to add my own signature touch — a sweet brown sugar glaze — while still staying true to the recipe and traditions that started it all. Our commiment to baking your bread fresh to order and with our simple ingredients will always remain a priority. This is more than banana bread to us here at Hulett Banana Bread Hub. It's a trasured family recipe, woven with memories, traditions and a little twist of my own. Don't split! Peel on over to our Facebook to see what seasonal loaves we're offering this month!
+If you've had the pleasure of trying our loaves, please help us earn Facebook reviews. We'd go bananas to hear what you 'loaved' about our homemade banana bread!</p>
+        <p class="story-closing">Whether you're buying a loaf for breakfast, dessert, a gift, or just because, I hope it brings comfort and happiness to your table.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -346,14 +333,24 @@ If you've had the pleasure of trying our loaves, please help us earn Facebook re
 </footer>
 <script>
   const loafOrderPosition = document.getElementById('build-your-loaf');
+  const pickupAndDelivery = document.getElementById('order');
 
   function placeLoafOrder() {
     const shop = document.getElementById('hub-shop');
     if (!shop) return;
 
     const orderForm = shop.closest('#hulett-cart, .hulett-cart') || shop;
-    loafOrderPosition.appendChild(orderForm);
-    loafOrderObserver.disconnect();
+    if (orderForm.parentElement !== loafOrderPosition) {
+      loafOrderPosition.appendChild(orderForm);
+    }
+
+    const cartHeading = Array.from(orderForm.querySelectorAll('h1, h2, h3, h4, h5, h6, [role="heading"]'))
+      .find(heading => heading.textContent.trim().toLowerCase() === 'your cart');
+    const cartPanel = cartHeading?.closest('.hub-layout > *, .hub-panel, .cart-grid > *');
+    if (cartPanel && cartPanel !== orderForm) {
+      cartPanel.after(pickupAndDelivery);
+      loafOrderObserver.disconnect();
+    }
   }
 
   const loafOrderObserver = new MutationObserver(placeLoafOrder);
