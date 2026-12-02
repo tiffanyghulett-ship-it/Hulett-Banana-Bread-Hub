@@ -85,6 +85,25 @@ section:has(.gallery){padding-top:15px}
 .hub-menu-save{margin:0 auto 24px;text-align:center}
 .hub-menu-save-art{width:min(480px,100%);height:auto;margin:0 auto;border-radius:16px}
 .hub-menu-save p{margin:12px 0;font-family:Georgia,serif}
+.hero-grid { grid-template-columns: 1fr; }
+.hub-order-details {
+  margin-top: 24px;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.hub-order-details h4 { margin: 0 0 12px; font: 1.5rem Georgia, serif; }
+.hub-order-details dl { margin: 0; }
+.hub-order-details dt { font-weight: 700; margin-top: 12px; }
+.hub-order-details dd { margin: 2px 0 0; }
+.hub-order-details a { text-decoration: underline; }
+.hub-order-details .hub-original-card { display: inline-block; margin-top: 16px; }
+
 .hero .hero-order-info {
   border: 1px solid var(--gold);
   border-radius: 16px;
@@ -141,9 +160,6 @@ section.hero {
             <a class="btn" href="sms:9729481083">Go Bananas · Order Now</a>
             <a class="btn alt" href="#menu">View Menu</a>
           </div>
-        </div>
-        <div class="photo" style="width:100%; max-width:none; margin:0 auto;">
-          <img src="Websiteinfo.png" alt="Quality Information" style="width:100%; height:auto; display:block;">
         </div>
       </div>
       <img class="hero-order-info" src="websiteorderinfo.jpg" alt="Build Your Own Loaf with Butters. Classic banana bread is $16. Chocolate chips, walnuts, pecans, macadamia nuts, and raisins are $2 each. Extra finishing touch is $1.">
@@ -277,6 +293,31 @@ section.hero {
       <h3>Pickup &amp; Delivery</h3>
       <p><strong>Pickup:</strong><br>Near Jefferson Paige Rd. Shreveport, Louisiana - The exact pickup location will be provided once the order has been confirmed and approved.<br></p>
       <p><strong>Delivery:</strong><br>Shreveport &amp; Bossier City<br>+$5 delivery fee</p>
+      <div class="hub-order-details">
+        <h4>Good to Know Before You Order</h4>
+        <dl>
+          <dt>Keeping Our Loaves Fresh</dt>
+          <dd>Keep your loaf tightly wrapped or sealed in a cool, dry place to preserve its moisture and freshness. For optimal freshness and quality, enjoy your loaf by the date indicated on its packaging. Do not freeze.</dd>
+          <dt>Allergen Information</dt>
+          <dd>Contains wheat, eggs, and soy. Some varieties contain tree nuts. Options without added nuts are available upon request. Please review individual product labels for specific allergen information and contact us with any allergy concerns before ordering.</dd>
+          <dt>Serving Recommendations</dt>
+          <dd>Enjoy a slice at room temperature, or warm it slightly for a fresh-from-the-oven experience.</dd>
+          <dt>Home Bakery Notice</dt>
+          <dd>We take precautions to clean and sanitize our equipment, utensils, and surfaces. This is a home bakery and not a licensed commercial facility. Our products are made in a home kitchen and are not inspected by the Louisiana Department of Health. We cannot guarantee our products are allergen-free.</dd>
+          <dt>Questions</dt>
+          <dd><a href="mailto:business@hulettbbhub.com">business@hulettbbhub.com</a></dd>
+          <dt>Discount</dt>
+          <dd>First-time customers get 20% off their first online order.</dd>
+          <dt>Payments</dt>
+          <dd>We accept Stripe, Cash App, Venmo, cash, and all major credit cards.</dd>
+          <dt>Order Confirmation</dt>
+          <dd>Payment is collected after your order is approved and before baking begins. Once your order is received, we will confirm availability, provide your total, and arrange payment. All custom orders must be confirmed and paid in full before baking begins to ensure each loaf is freshly prepared.</dd>
+          <dt>Freshly Baked Availability</dt>
+          <dd>During bulk baking days, loaves may be available for purchase for up to three (3) days after baking to maintain freshness and quality standards. Available loaves may be reserved under your name upon request, provided they remain within our three (3)-day freshness window. This option allows for quicker pickup or delivery without the standard 48-hour preparation time required for freshly baked orders.</dd>
+        </dl>
+        <p>Thank you for supporting our small bakery and allowing us to share a little piece of our kitchen with yours.</p>
+        <a class="hub-original-card" href="hulett-bakery-information.pdf" target="_blank" rel="noopener">Open the Bakery Information PDF</a>
+      </div>
     </div>
   </div>
 
