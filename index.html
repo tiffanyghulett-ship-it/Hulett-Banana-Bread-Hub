@@ -91,6 +91,17 @@ section.hero {
 .hero + .featured-flavor {
   margin-top: 12px;
 }
+
+.hero .hero-story,
+#story .story-closing {
+  max-width: 680px;
+  margin: 24px auto 0;
+  padding: 20px clamp(16px, 4vw, 32px);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  background: var(--paper);
+  text-align: center;
+}
 </style>
 </head>
 <body>
@@ -114,7 +125,7 @@ section.hero {
         <div>
           <div class="eyebrow">Shreveport · Bossier City · Fresh to Order</div>
           <h1>Hulett <span class="gold">Banana Bread Hub</span></h1>
-          <p>Homemade, heavenly, and baked with love. Every loaf starts with Granny's recipe and my Mother's touch. Together they have given me something to treasure forever. I've decided to create Hulett Banana Bread Hub to honor this golden recipe. Something made with this much love deserves to be shared, and now I have the privilege of carrying their love and tradition forward, one loaf at a time.</p>
+          <p class="hero-story">Homemade, heavenly, and baked with love. Every loaf starts with Granny's recipe and my Mother's touch. Together they have given me something to treasure forever. I've decided to create Hulett Banana Bread Hub to honor this golden recipe. Something made with this much love deserves to be shared, and now I have the privilege of carrying their love and tradition forward, one loaf at a time.</p>
           <div class="actions">
             <a class="btn" href="sms:9729481083">Go Bananas · Order Now</a>
             <a class="btn alt" href="#menu">View Menu</a>
@@ -195,7 +206,7 @@ section.hero {
         <h2>Granny's Recipe, <span style="color:#B07A20; font-style:italic;">A Mother's Touch</span> &amp; A Daughter's Legacy</h2>
         <p class="story-text-box">Every loaf starts with Granny's recipe and my Mother's touch—a recipe shared with love through our family for years. My mom was incredibly patient and genuinely devoted to teaching me everything step by step, ensuring I could carry on our family's recipe while preserving the love and tradition that has been passed down through generations. Over time, I decided to add my own signature touch — a sweet brown sugar glaze — while still staying true to the recipe and traditions that started it all. Our commiment to baking your bread fresh to order and with our simple ingredients will always remain a priority. This is more than banana bread to us here at Hulett Banana Bread Hub. It's a trasured family recipe, woven with memories, traditions and a little twist of my own. Don't split! Peel on over to our Facebook to see what seasonal loaves we're offering this month!
 If you've had the pleasure of trying our loaves, please help us earn Facebook reviews. We'd go bananas to hear what you 'loaved' about our homemade banana bread!</p>
-        <p>Whether you're buying a loaf for breakfast, dessert, a gift, or just because, I hope it brings comfort and happiness to your table.</p>
+        <p class="story-closing">Whether you're buying a loaf for breakfast, dessert, a gift, or just because, I hope it brings comfort and happiness to your table.</p>
       </div>
     </div>
   </section>
@@ -262,6 +273,40 @@ If you've had the pleasure of trying our loaves, please help us earn Facebook re
     </div>
   </section>
 
+  <div id="build-your-loaf"></div>
+
+  <section id="facebook" style="padding:25px 20px;">
+    <div class="info" style="max-width:600px; margin:0 auto; padding:25px 20px; text-align:center;">
+      <h3 style="margin-top:0;">Follow Us on Facebook</h3>
+      <p>Follow Hulett Banana Bread Hub on Facebook for fresh bakes, featured flavors, updates &amp; more!</p>
+      <a href="https://www.facebook.com/HulettBananaBreadHub" target="_blank" rel="noopener noreferrer" class="btn">Follow Us on Facebook</a>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <div class="section-title">
+        <div class="eyebrow">Ready to Order?</div>
+        <h2>Let's Bake Something <span class="gold">Beautiful</span></h2>
+      </div>
+      <div class="order-grid">
+        <div class="info">
+          <h3>Pickup &amp; Delivery</h3>
+          <p><strong>Pickup:</strong><br>Near Jefferson Paige Rd. Shreveport, Louisiana - The exact pickup location will be provided once the order has been confirmed and approved.<br></p>
+          <p><strong>Delivery:</strong><br>Shreveport &amp; Bossier City<br>+$5 delivery fee</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap order-grid">
+      <div class="info">
+        <h3>Allergens</h3>
+        <p>Contains wheat, eggs and soy. Some varietes contain tree nuts. Options without added nuts are available upon request. Please review individual product labeling for specific allergen information and contact us with any allergy concerns before ordering.</p>
+      </div>
+    </div>
+  </section>
   <section>
     <div class="wrap">
       <div class="section-title">
@@ -289,43 +334,6 @@ If you've had the pleasure of trying our loaves, please help us earn Facebook re
       </div>
     </div>
   </section>
-
-  <section id="facebook" style="padding:25px 20px;">
-    <div class="info" style="max-width:600px; margin:0 auto; padding:25px 20px; text-align:center;">
-      <h3 style="margin-top:0;">Follow Us on Facebook</h3>
-      <p>Follow Hulett Banana Bread Hub on Facebook for fresh bakes, featured flavors, updates &amp; more!</p>
-      <a href="https://www.facebook.com/HulettBananaBreadHub" target="_blank" rel="noopener noreferrer" class="btn">Follow Us on Facebook</a>
-    </div>
-  </section>
-
-  <section id="order">
-    <div class="wrap">
-      <div class="section-title">
-        <div class="eyebrow">Ready to Order?</div>
-        <h2>Let's Bake Something <span class="gold">Beautiful</span></h2>
-      </div>
-      <div class="order-grid">
-        <div class="info">
-          <h3>How to Order</h3>
-          <p>Browse our banana bread menu and add your favorites to your cart! Choose your flavors, sizes, quantities, and extras. Click "Text My Order Request" for a confirmation text message with a link to pay securely through STRIPE. No payment is required until your order is approved!</p>
-        </div>
-        <div class="info">
-          <h3>Pickup &amp; Delivery</h3>
-          <p><strong>Pickup:</strong><br>Near Jefferson Paige Rd. Shreveport, Louisiana - The exact pickup location will be provided once the order has been confirmed and approved.<br></p>
-          <p><strong>Delivery:</strong><br>Shreveport &amp; Bossier City<br>+$5 delivery fee</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap order-grid">
-      <div class="info">
-        <h3>Allergens</h3>
-        <p>Contains wheat, eggs and soy. Some varietes contain tree nuts. Options without added nuts are available upon request. Please review individual product labeling for specific allergen information and contact us with any allergy concerns before ordering.</p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -336,6 +344,22 @@ If you've had the pleasure of trying our loaves, please help us earn Facebook re
     <p style="color:var(--gold); font-weight:600;">Proudly prepared in a home kitchen in accordance with Louisiana Food Cottage Law.</p>
   </div>
 </footer>
+<script>
+  const loafOrderPosition = document.getElementById('build-your-loaf');
+
+  function placeLoafOrder() {
+    const shop = document.getElementById('hub-shop');
+    if (!shop) return;
+
+    const orderForm = shop.closest('#hulett-cart, .hulett-cart') || shop;
+    loafOrderPosition.appendChild(orderForm);
+    loafOrderObserver.disconnect();
+  }
+
+  const loafOrderObserver = new MutationObserver(placeLoafOrder);
+  loafOrderObserver.observe(document.body, { childList: true, subtree: true });
+  placeLoafOrder();
+</script>
 <script src="hulett-cart.js?v=6" defer></script>
 </body>
 </html>
