@@ -73,6 +73,8 @@ footer{padding:42px 0;border-top:1px solid var(--line);color:var(--muted)}.mobil
 #menu .hub-loaf p,#menu .hub-intro p{font-size:17px;line-height:1.55;text-align:center;margin:0 0 16px;color:#53311f}
 #menu .hub-price{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #b49b82;padding:11px 0 2px;font-size:17px;line-height:1.4;color:#53311f}
 #menu .hub-price strong{color:#53311f}
+#menu .hub-flavors{margin:32px 0}
+#menu .hub-flavors .eyebrow{font-family:Arial,sans-serif}
 #menu .hub-intro{text-align:center;margin:28px 0 24px}
 #menu .hub-intro:before{content:"";display:block;width:110px;height:2px;background:#b18a36;margin:0 auto 18px}
 #menu .hub-intro h3{font-size:clamp(25px,5vw,32px);font-weight:normal;line-height:1.2;margin:0 0 12px;color:#53311f}
@@ -80,6 +82,9 @@ section:has(.flavors){padding-bottom:15px}
 section:has(.gallery){padding-top:15px}
 </style>
   <style>
+.hub-menu-save{margin:0 auto 24px;text-align:center}
+.hub-menu-save-art{width:min(480px,100%);height:auto;margin:0 auto;border-radius:16px}
+.hub-menu-save p{margin:12px 0;font-family:Georgia,serif}
 .hero .hero-order-info {
   border: 1px solid var(--gold);
   border-radius: 16px;
@@ -122,6 +127,11 @@ section.hero {
 <main id="top">
   <section class="hero">
     <div class="wrap">
+      <div class="hub-menu-save">
+        <img class="hub-menu-save-art" src="butters-hub-menu.png" width="480" height="320" alt="Butters beside the marble Hub menu and his sage-green coffee mug on a wood-slice coaster.">
+        <p>Butters says this menu is worth hanging on to.</p>
+        <a class="btn" href="hulett-hub-menu.pdf" target="_blank" rel="noopener">Save Our Hub Menu</a>
+      </div>
       <div class="hero-grid">
         <div>
           <div class="eyebrow">Shreveport · Bossier City · Fresh to Order</div>
@@ -214,6 +224,19 @@ section.hero {
         <p>Our signature rectangular loaf serves as the foundation for our custom flavor creations. Perfect for everyday enjoyment, the Classic can be enjoyed in its original form or customized with your favorite flavor combinations.</p>
         <div class="hub-price"><span>8.5″ × 4.5″ × 2.5″</span><strong>$16</strong></div>
       </article>
+      <div class="hub-flavors">
+        <div class="section-title">
+          <div class="eyebrow">Make It Yours</div>
+          <h2>Flavor <span class="gold">Options</span></h2>
+        </div>
+        <div class="flavors">
+          <div class="flavor">Walnuts +$2</div>
+          <div class="flavor">Macadamia Nuts +$2</div>
+          <div class="flavor">Raisins +$2</div>
+          <div class="flavor">Pecans +$2</div>
+          <div class="flavor">Chocolate Chips +$2</div>
+        </div>
+      </div>
       <div class="hub-intro">
         <h3>Sculpted Loaves for Every Occasion</h3>
         <p>Our sculpted loaves are designed to be as visually appealing as they are enjoyable to eat, making them a beautiful choice for celebrations, gatherings, thoughtful gifts, or simply adding an elegant touch to your table.</p>
@@ -242,22 +265,6 @@ section.hero {
         <div class="hub-price"><span>Small</span><strong>$18</strong></div>
         <div class="hub-price"><span>Large</span><strong>$20</strong></div>
       </article>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="section-title">
-        <div class="eyebrow">Make It Yours</div>
-        <h2>Flavor <span class="gold">Options</span></h2>
-      </div>
-      <div class="flavors">
-        <div class="flavor">Walnuts +$2</div>
-        <div class="flavor">Macadamia Nuts +$2</div>
-        <div class="flavor">Raisins +$2</div>
-        <div class="flavor">Pecans +$2</div>
-        <div class="flavor">Chocolate Chips +$2</div>
-      </div>
     </div>
   </section>
 
