@@ -7,12 +7,13 @@
  const money = amount => "$" + amount.toFixed(2);
  const menu = [];
  
- // Read each loaf's sizes and prices from its menu card.
+ // Read each loaf's sizes, base prices and optional mix-in prices from its menu card.
  document.querySelectorAll("#menu article.hub-loaf").forEach(card => {
    const name = card.querySelector("h3")?.textContent.trim();
    const options = Array.from(card.querySelectorAll(".hub-price"), row => ({
      label: row.querySelector("span")?.textContent.trim(),
-     price: Number((row.querySelector("strong")?.textContent || "").replace(/[^\d.]/g, ""))
+     price: Number((row.querySelector("strong")?.textContent || "").replace(/[^\d.]/g, "")),
+     mixInPrice: Number(row.dataset.mixInPrice ?? 2)
    })).filter(option => option.label && option.price > 0);
  
    if (name && options.length) {
@@ -34,7 +35,7 @@
    const priceText = card.querySelector(".seasonal-price")?.textContent || "";
    const price = Number(priceText.replace(/[^\d.]/g, ""));
    if (name && price > 0) {
-     menu.push({ name, options: [{ label: "Featured loaf", price }] });
+     menu.push({ name, options: [{ label: "Featured loaf", price, mixInPrice: 2 }] });
    }
  });
  
@@ -44,23 +45,26 @@
  style.textContent = `
    #hub-shop {background:#fffdf8;border-top:2px solid #b78422;padding:52px 0}
    #hub-shop .hub-inner {width:min(1050px,92%);margin:auto}
-   #hub-shop h2,#hub-shop h3 {font-family:Georgia,serif;color:#34271f}
+   #hub-shop h2,#hub-shop h3 {font-family:Georgia,serif;color:#603c29}
    #hub-shop h2 {text-align:center;font-size:clamp(2rem,5vw,3.3rem)}
-   #hub-shop .hub-sub {text-align:center;color:#7b6958;margin-bottom:28px}
+   #hub-shop .hub-sub {text-align:center;color:#603c29;margin-bottom:28px}
    #hub-shop .hub-layout {display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
    #hub-shop .hub-panel {border:1px solid #e9ddc9;background:#fbf7ef;border-radius:22px;padding:20px;min-width:0}
    #hub-shop label {display:block;font-weight:600;margin:12px 0 5px}
-   #hub-shop select,#hub-shop input,#hub-shop textarea {width:100%;padding:12px;border:1px solid #cdbb9d;border-radius:10px;background:white;color:#34271f;font:inherit;box-sizing:border-box}
+   #hub-shop select,#hub-shop input,#hub-shop textarea {width:100%;padding:12px;border:1px solid #cdbb9d;border-radius:10px;background:white;color:#603c29;font:inherit;box-sizing:border-box}
    #hub-shop .hub-checks {display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
    #hub-shop .hub-checks label {font-weight:400;margin:0;display:flex;align-items:center;gap:6px}
    #hub-shop .hub-checks input {width:auto}
-   #hub-shop button {border:0;background:#b78422;color:white;border-radius:99px;padding:13px 20px;font:700 .85rem Arial;cursor:pointer;margin-top:14px}
-   #hub-shop .hub-remove {background:transparent;color:#8b3c27;text-decoration:underline;padding:4px;margin:0}
+   #hub-shop .hub-finishing-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+   #hub-shop .hub-finishing-options label {align-items:flex-start;min-width:0}
+   #hub-shop .hub-finishing-options input {flex:none;margin-top:0.35em}
+   #hub-shop button {border:0;background:#b78422;color:white;border-radius:99px;padding:13px 20px;font:700 .85rem Georgia,serif;cursor:pointer;margin-top:14px}
+   #hub-shop .hub-remove {background:transparent;color:#603c29;text-decoration:underline;padding:4px;margin:0}
    #hub-shop .hub-item {border-bottom:1px solid #e9ddc9;padding:10px 0}
-   #hub-shop .hub-small {font-size:.83rem;color:#7b6958}
+   #hub-shop .hub-small {font-size:.83rem;color:#603c29}
    #hub-shop .hub-total {font-size:1.3rem;font-weight:700;margin-top:18px}
-   #hub-shop .hub-note {font-size:.85rem;color:#7b6958;margin-top:14px}
-   #hub-first-discount {font-size:13px;line-height:1.5;color:#8b6b3d}
+   #hub-shop .hub-note {font-size:.85rem;color:#603c29;margin-top:14px}
+   #hub-first-discount {font-size:13px;line-height:1.5;color:#603c29}
    @media(max-width:750px){#hub-shop .hub-layout{grid-template-columns:1fr}}
  `;
  document.head.appendChild(style);
@@ -73,13 +77,13 @@
      <p class="hub-sub">Add as many loaves as you'd like. Payment is not collected until approval.</p>
      <div class="hub-layout">
        <div class="hub-panel">
-         <h3>Choose your bread</h3>
-         <label for="hub-bread">Loaf / flavor</label>
+         <h3>Choose Your Bread</h3>
+         <label for="hub-bread">Loaf / Flavor</label>
          <select id="hub-bread"></select>
          <label for="hub-size">Size</label>
          <select id="hub-size"></select>
  
-         <label>Add-ins (+$2 each per loaf)</label>
+         <label id="hub-add-ins-label">Add-Ins (+$2 each per loaf)</label>
          <div class="hub-checks" id="hub-add-ins">
            <label><input type="checkbox" value="Walnuts"> Walnuts</label>
            <label><input type="checkbox" value="Pecans"> Pecans</label>
@@ -89,10 +93,12 @@
            <label><input type="checkbox" value="Hazelnuts"> Hazelnuts</label>
          </div>
  
-         <label for="hub-extra-topping">Add extra of your loaf's finishing touch for $1.00 more</label>
-         <div class="hub-checks">
+         <label id="hub-finishing-label">Add extra of your loaf's finishing touch for $1.00 more</label>
+         <div class="hub-checks hub-finishing-options" role="group" aria-labelledby="hub-finishing-label">
            <label><input type="checkbox" id="hub-extra-topping"> Yes, add extra of my loaf's included finishing touch</label>
+           <label><input type="checkbox" id="hub-no-topping"> I prefer no finishing touch</label>
          </div>
+         <p class="hub-small">One complimentary finishing touch is included with all loaves. Selecting no finishing touch does not change the price.</p>
  
          <label>Is this your first order with Hulett Banana Bread Hub?</label>
          <div class="hub-checks">
@@ -141,18 +147,42 @@
  const bread = field("hub-bread");
  const size = field("hub-size");
  const finishingTouch = field("hub-extra-topping");
+ const noFinishingTouch = field("hub-no-topping");
  
  menu.forEach((item, index) => bread.add(new Option(item.name, String(index))));
  
+ function selectedOption() {
+   return menu[Number(bread.value)].options[Number(size.value)];
+ }
+ 
+ function updateMixInPrice() {
+   field("hub-add-ins-label").textContent = "Add-Ins (+$" + selectedOption().mixInPrice + " each per loaf)";
+ }
+ 
  function updateSizes() {
    size.replaceChildren();
-   menu[Number(bread.value)].options.forEach((option, index) => {
+   const options = menu[Number(bread.value)].options;
+   options.forEach((option, index) => {
      size.add(new Option(`${option.label} — ${money(option.price)}`, String(index)));
    });
+   // Keep the original full-sized Classic as the default selection.
+   const originalIndex = options.findIndex(option => option.label.startsWith("Hub Original"));
+   if (originalIndex >= 0) size.value = String(originalIndex);
+   updateMixInPrice();
  }
  
  bread.addEventListener("change", updateSizes);
+ size.addEventListener("change", updateMixInPrice);
  updateSizes();
+ 
+ // Neither selected means the loaf comes with its included finishing touch.
+ // Customers may choose extra OR no finishing touch, never both.
+ finishingTouch.addEventListener("change", () => {
+   if (finishingTouch.checked) noFinishingTouch.checked = false;
+ });
+ noFinishingTouch.addEventListener("change", () => {
+   if (noFinishingTouch.checked) finishingTouch.checked = false;
+ });
  
  section.querySelectorAll('input[name="hub-first-time"]').forEach(input => {
    input.addEventListener("change", () => {
@@ -181,6 +211,7 @@
      details.className = "hub-small";
      const descriptions = [item.size, ...item.extras];
      if (item.extraTopping) descriptions.push("Extra finishing touch");
+     if (item.noTopping) descriptions.push("No finishing touch");
      details.textContent = descriptions.join(" · ");
  
      const amount = document.createElement("div");
@@ -206,7 +237,7 @@
  
  field("hub-add").addEventListener("click", () => {
    const item = menu[Number(bread.value)];
-   const option = item.options[Number(size.value)];
+   const option = selectedOption();
    const qty = Number(field("hub-qty").value);
  
    if (!Number.isInteger(qty) || qty < 1 || qty > 50) {
@@ -216,19 +247,22 @@
  
    const checked = Array.from(field("hub-add-ins").querySelectorAll("input:checked"));
    const extras = checked.map(input => input.value);
-   const extraTopping = finishingTouch.checked;
+   const noTopping = noFinishingTouch.checked;
+   const extraTopping = !noTopping && finishingTouch.checked;
  
    cart.push({
      name: item.name,
      size: option.label,
      extras,
      extraTopping,
+     noTopping,
      qty,
-     unit: option.price + extras.length * 2 + (extraTopping ? 1 : 0)
+     unit: option.price + extras.length * option.mixInPrice + (extraTopping ? 1 : 0)
    });
  
    checked.forEach(input => { input.checked = false; });
    finishingTouch.checked = false;
+   noFinishingTouch.checked = false;
    field("hub-qty").value = "1";
    render();
  });
@@ -266,6 +300,7 @@
        `${index + 1}. ${item.name} — ${item.size} — Qty ${item.qty}` +
        (item.extras.length ? " — Extras: " + item.extras.join(", ") : "") +
        (item.extraTopping ? " — Extra finishing touch (+$1 per loaf)" : "") +
+       (item.noTopping ? " — No finishing touch" : "") +
        ` — ${money(item.unit * item.qty)}`
      ),
      field("hub-method").value === "Delivery" ? "Delivery Fee: $5.00" : "",
