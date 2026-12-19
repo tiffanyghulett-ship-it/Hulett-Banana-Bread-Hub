@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#b78422">
 <title>Hulett Banana Bread Hub</title>
 <style>
-:root{--cream:#fbf7ef;--paper:#fffdf8;--ink:#34271f;--muted:#7b6958;--gold:#b78422;--line:#e9ddc9}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif;line-height:1.6}img{width:100%;display:block}a{text-decoration:none;color:inherit}.wrap{width:min(1120px,95%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:#fbf7efee;backdrop-filter:blur(12px);}nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font:1.3rem Georgia}.brand small{display:block;color:var(--gold);font:700 .62rem Arial;letter-spacing:.22em;text-transform:uppercase}.links{display:flex;gap:18px;align-items:center}
+:root{--cream:#fbf7ef;--paper:#fffdf8;--ink:#603c29;--muted:#603c29;--gold:#b78422;--line:#e9ddc9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6}img{width:100%;display:block}a{text-decoration:none;color:inherit}.wrap{width:min(1120px,95%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#fbf7efee;backdrop-filter:blur(12px);}nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font:1.3rem Georgia}.brand small{display:block;color:var(--gold);font:700 .62rem Georgia,serif;letter-spacing:.22em;text-transform:uppercase}.links{display:flex;gap:18px;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;background:var(--gold);color:white;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem}.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--gold)}
 section{padding:74px 0}.eyebrow{color:var(--gold);font-weight:700;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.05;margin:0}.gold{color:var(--gold);font-style:italic}
 .hero-grid,.story,.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.hero h1{font-size:clamp(3.5rem,8vw,7rem);margin:18px 0 22px}.hero p,.story p,.info p,.info li{color:var(--muted)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.photo{border-radius:30px;overflow:hidden;box-shadow:0 18px 50px rgba(64,42,20,.13)}.hero .photo{height:auto;min-height:0}.hero .photo img{height:100%;object-fit:cover}.story .photo img{aspect-ratio:1;object-fit:cover}.story h2,.section-title h2{font-size:clamp(2.8rem,6vw,4.8rem);margin:14px 0 24px}.section-title{text-align:center;margin-bottom:38px}
@@ -59,28 +59,34 @@ footer{padding:42px 0;color:var(--muted)}.mobile{display:none;position:fixed;lef
 @media(max-width:750px){#hub-shop .hub-layout{grid-template-columns:1fr !important}}
 </style>
 <style>
-#menu.hub-menu{background:#fbf6e8;color:#53311f;font-family:Georgia,serif;padding:0 0 34px;box-sizing:border-box}
+#menu.hub-menu{background:#fbf6e8;color:#603c29;font-family:Georgia,serif;padding:0 0 34px;box-sizing:border-box}
 #menu.hub-menu *{box-sizing:border-box;font-family:inherit}
 #menu .hub-banner{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;}
 #menu .hub-inner{max-width:780px;margin:auto;padding:22px 16px 0}
 #menu .hub-heading{display:flex;flex-direction:column;align-items:center;gap:16px;margin:0 0 24px;overflow:visible}
 #menu .hub-mascot{display:block;width:min(92%,360px);max-width:100%;height:auto;max-height:none;object-fit:contain;flex:none;margin:0 auto;clip-path:none}
 #menu .hub-heading-text{text-align:center;width:100%}
-#menu .hub-title{font-size:clamp(32px,7.5vw,48px);font-weight:bold;line-height:1.15;margin:0 0 8px;color:#53311f;letter-spacing:0}
-#menu .hub-kicker{font-size:clamp(23px,5vw,30px);font-weight:normal;line-height:1.3;margin:0;color:#53311f;letter-spacing:0;text-transform:none}
-#menu .hub-loaf{background:#f1e4d2;border:2px solid var(--gold);border-radius:12px;padding:22px 18px;margin:0 0 16px;width:100%;color:#53311f}
-#menu .hub-loaf h3{font-size:clamp(23px,5vw,30px);font-weight:normal;line-height:1.2;text-align:center;margin:0 0 12px;color:#53311f}
-#menu .hub-loaf p,#menu .hub-intro p{font-size:17px;line-height:1.55;text-align:center;margin:0 0 16px;color:#53311f}
-#menu .hub-price{display:flex;justify-content:space-between;gap:12px;padding:11px 0 2px;font-size:17px;line-height:1.4;color:#53311f}
-#menu .hub-price strong{color:#53311f}
-#menu .hub-flavors{margin:32px 0}
-#menu .hub-flavors .eyebrow{font-family:Arial,sans-serif}
+#menu .hub-title{font-size:clamp(32px,7.5vw,48px);font-weight:bold;line-height:1.15;margin:0 0 8px;color:#603c29;letter-spacing:0}
+#menu .hub-kicker{font-size:clamp(23px,5vw,30px);font-weight:normal;line-height:1.3;margin:0;color:#603c29;letter-spacing:0;text-transform:none}
+#menu .hub-loaf{background:#f1e4d2;border:2px solid var(--gold);border-radius:12px;padding:22px 18px;margin:0 0 16px;width:100%;color:#603c29}
+#menu .hub-loaf h3{font-size:clamp(23px,5vw,30px);font-weight:normal;line-height:1.2;text-align:center;margin:0 0 12px;color:#603c29}
+#menu .hub-loaf p,#menu .hub-intro p{font-size:17px;line-height:1.55;text-align:center;margin:0 0 16px;color:#603c29}
+#menu .hub-price{display:flex;justify-content:space-between;gap:12px;padding:11px 0 2px;font-size:17px;line-height:1.4;color:#603c29}
+#menu .hub-price strong{color:#603c29}
+#menu .hub-flavors{margin:32px 0;padding:22px 18px;background:#fffaf4;border:2px solid var(--gold);border-radius:16px;text-align:center}
+#menu .hub-flavors .eyebrow{font-family:Georgia,"Times New Roman",serif}
+#menu .hub-flavors .section-title{margin-bottom:24px}
+#menu .hub-flavors .flavors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin:24px auto 28px}
+#menu .hub-flavors .flavor{min-height:0;padding:8px 2px;border:0;border-radius:0;background:transparent;color:#b8860b;font:normal 17px/1.4 Georgia,serif}
+#menu .hub-mix-pricing h3{font:normal 20px/1.3 Georgia,serif;color:var(--gold);margin:0 0 12px;text-align:center}
+#menu .hub-mix-pricing .hub-mix-prices{display:grid;grid-template-columns:minmax(0,auto) auto minmax(0,auto);justify-content:center;align-items:center;gap:8px;border-top:1px solid var(--gold);padding-top:16px;font-size:clamp(13px,3.3vw,16px);line-height:1.45;color:#603c29}
+#menu .hub-mix-pricing .hub-mix-prices span{min-width:0}
 #menu .hub-intro{text-align:center;margin:28px 0 24px}
-#menu .hub-intro h3{font-size:clamp(25px,5vw,32px);font-weight:normal;line-height:1.2;margin:0 0 12px;color:#53311f}
+#menu .hub-intro h3{font-size:clamp(25px,5vw,32px);font-weight:normal;line-height:1.2;margin:0 0 12px;color:#603c29}
 section:has(.flavors){padding-bottom:15px}
 section:has(.gallery){padding-top:15px}
 </style>
- <style>
+<style>
 .hub-menu-save{margin:0 auto 24px;text-align:center}
 .hub-menu-save-art{width:min(480px,100%);height:auto;margin:0 auto;border-radius:16px}
 .hub-menu-save p{margin:12px 0;font-family:Georgia,serif}
@@ -166,6 +172,11 @@ section.hero {
  padding: 12px clamp(12px, 3vw, 24px);
 }
 </style>
+<style>
+/* Consistent brand typography, including the dynamically inserted cart and native form controls. */
+:root { --hub-font: Georgia, "Times New Roman", serif; }
+body, body *, button, input, select, textarea { font-family: var(--hub-font) !important; }
+</style>
 </head>
 <body>
 <header>
@@ -187,7 +198,7 @@ section.hero {
      <div class="hub-menu-save">
        <img class="hub-menu-save-art" src="butters-hub-menu.png" width="480" height="320" alt="Butters beside the marble Hub menu and his sage-green coffee mug on a wood-slice coaster.">
        <p>Butters says this menu is worth hanging on to.</p>
-       <a class="btn" href="hulett-take-home-menu.pdf" target="_blank" rel="noopener">Save Our Hub Menu</a>
+       <a class="btn" href="hulett-take-home-menu.pdf?v=20261219" target="_blank" rel="noopener">Save Our Hub Menu</a>
      </div>
      <div class="hero-grid">
        <div>
@@ -195,14 +206,15 @@ section.hero {
          <h1>Hulett <span class="gold">Banana Bread Hub</span></h1>
          <p class="hero-story">Homemade, heavenly, and baked with love. Every loaf starts with Granny's recipe and my Mother's touch. Together they have given me something to treasure forever. I've decided to create Hulett Banana Bread Hub to honor this golden recipe. Something made with this much love deserves to be shared, and now I have the privilege of carrying their love and tradition forward, one loaf at a time.</p>
          <div class="actions">
-           <a class="btn" href="sms:9729481083">Go Bananas · Order Now</a>
+           <a class="btn" href="#hub-shop">Go Bananas · Order Now</a>
            <a class="btn alt" href="#menu">View Menu</a>
          </div>
        </div>
      </div>
-     <a class="hub-take-home-link" href="hulett-website-menu.png" target="_blank" rel="noopener" aria-label="Open the full-size Hulett menu">
-       <img class="hero-order-info" src="hulett-website-menu.png" width="1481" height="1800" alt="Homemade Banana Bread — Freshly Baked to Order. Classic $16. Mix-ins $2 each: chocolate chips, walnuts, pecans, macadamia nuts, hazelnuts and raisins. Extra finishing touch $1. Sculpted loaves: Petal and Twist small $20 large $22; Swirl small $17 large $24; Sunburst small $17 large $20. Contains wheat, eggs and soy; some varieties contain tree nuts. Loaves without added nuts are available upon request.">
+     <a class="hub-take-home-link" href="hulett-website-menu.png?v=20261219" target="_blank" rel="noopener" aria-label="Open the full-size Hulett menu">
+       <img class="hero-order-info" src="hulett-website-menu.png?v=20261219" width="1568" height="1974" alt="Homemade Banana Bread — Freshly Baked to Order. Hub Mini $8; Hub Original $16. Mix-ins $1 each for Hub Mini and $2 each for Hub Original and Sculpted loaves: chocolate chips, walnuts, pecans, macadamia nuts, hazelnuts and raisins. Extra finishing touch $1. Sculpted loaves: Petal and Twist small $20 large $22; Swirl small $17 large $24; Sunburst small $17 large $20. Contains wheat, eggs and soy; some varieties contain tree nuts. Loaves without added nuts are available upon request.">
      </a>
+     <p style="text-align:center;">Hub Minis are now available! <a href="#menu" style="text-decoration:underline;">View the updated Classic Banana Bread options below.</a></p>
    </div>
  </section>
  
@@ -278,7 +290,8 @@ section.hero {
      <article class="hub-loaf">
        <h3>Classic Banana Bread</h3>
        <p>Our signature rectangular loaf serves as the foundation for our custom flavor creations. Perfect for everyday enjoyment, the Classic can be enjoyed in its original form or customized with your favorite flavor combinations.</p>
-       <div class="hub-price"><span>8.5″ × 4.5″ × 2.5″</span><strong>$16</strong></div>
+       <div class="hub-price" data-mix-in-price="1"><span>Hub Mini · 6″ × 3.5″ × 2″</span><strong>$8</strong></div>
+       <div class="hub-price"><span>Hub Original · 8.5″ × 4.5″ × 2.5″</span><strong>$16</strong></div>
      </article>
      <div class="hub-flavors">
        <div class="section-title">
@@ -286,12 +299,20 @@ section.hero {
          <h2>Flavor <span class="gold">Options</span></h2>
        </div>
        <div class="flavors">
-         <div class="flavor">Walnuts +$2</div>
-         <div class="flavor">Macadamia Nuts +$2</div>
-         <div class="flavor">Raisins +$2</div>
-         <div class="flavor">Pecans +$2</div>
-         <div class="flavor">Chocolate Chips +$2</div>
-         <div class="flavor">Hazelnuts +$2</div>
+         <div class="flavor">Walnuts</div>
+         <div class="flavor">Macadamia Nuts</div>
+         <div class="flavor">Raisins</div>
+         <div class="flavor">Pecans</div>
+         <div class="flavor">Chocolate Chips</div>
+         <div class="flavor">Hazelnuts</div>
+       </div>
+       <div class="hub-mix-pricing">
+         <h3>Mix-In Pricing</h3>
+         <div class="hub-mix-prices">
+           <span>Hub Mini Loaves +$1 each</span>
+           <span aria-hidden="true">|</span>
+           <span>Hub Original &amp; Sculpted Loaves +$2 each</span>
+         </div>
        </div>
      </div>
      <div class="hub-intro">
@@ -322,6 +343,9 @@ section.hero {
        <div class="hub-price"><span>Small</span><strong>$17</strong></div>
        <div class="hub-price"><span>Large</span><strong>$20</strong></div>
      </article>
+     <div class="hub-intro">
+       <p>One complimentary finishing touch is included with all loaves. Extra finishing touches are $1 per loaf. You may request no finishing touch without a change in price.</p>
+     </div>
    </div>
  </section>
  
@@ -454,6 +478,6 @@ If you've had the pleasure of trying our loaves, please help us earn Facebook re
  loafOrderObserver.observe(document.body, { childList: true, subtree: true });
  placeLoafOrder();
 </script>
-<script src="hulett-cart.js?v=7" defer></script>
+<script src="hulett-cart.js?v=11" defer></script>
 </body>
 </html>
