@@ -55,6 +55,7 @@
    #hub-shop .hub-checks {display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
    #hub-shop .hub-checks label {font-weight:400;margin:0;display:flex;align-items:center;gap:6px}
    #hub-shop .hub-checks input {width:auto}
+   #hub-shop .hub-finishing-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
    #hub-shop .hub-finishing-options label {align-items:flex-start;min-width:0}
    #hub-shop .hub-finishing-options input {flex:none;margin-top:0.35em}
    #hub-shop button {border:0;background:#b78422;color:white;border-radius:99px;padding:13px 20px;font:700 .85rem Georgia,serif;cursor:pointer;margin-top:14px}
@@ -92,11 +93,12 @@
            <label><input type="checkbox" value="Hazelnuts"> Hazelnuts</label>
          </div>
  
-         <label id="hub-finishing-label">Finishing Touch</label>
-         <p class="hub-small">Every loaf comes with its own signature finishing touch, designed by the Hub.</p>
+         <label id="hub-finishing-label">Add extra of your loaf's finishing touch for $1.00 more</label>
          <div class="hub-checks hub-finishing-options" role="group" aria-labelledby="hub-finishing-label">
-           <label><input type="checkbox" id="hub-extra-topping"> Add extra finishing touch (+$1.00 per loaf)</label>
+           <label><input type="checkbox" id="hub-extra-topping"> Yes, add extra of my loaf's included finishing touch</label>
+           <label><input type="checkbox" id="hub-no-topping"> I prefer no finishing touch</label>
          </div>
+         <p class="hub-small">One complimentary finishing touch is included with all loaves. Selecting no finishing touch does not change the price.</p>
  
          <label>Is this your first order with Hulett Banana Bread Hub?</label>
          <div class="hub-checks">
@@ -145,6 +147,7 @@
  const bread = field("hub-bread");
  const size = field("hub-size");
  const finishingTouch = field("hub-extra-topping");
+ const noFinishingTouch = field("hub-no-topping");
  
  menu.forEach((item, index) => bread.add(new Option(item.name, String(index))));
  
@@ -171,6 +174,15 @@
  bread.addEventListener("change", updateSizes);
  size.addEventListener("change", updateMixInPrice);
  updateSizes();
+ 
+ // Neither selected means the loaf comes with its included finishing touch.
+ // Customers may choose extra OR no finishing touch, never both.
+ finishingTouch.addEventListener("change", () => {
+   if (finishingTouch.checked) noFinishingTouch.checked = false;
+ });
+ noFinishingTouch.addEventListener("change", () => {
+   if (noFinishingTouch.checked) finishingTouch.checked = false;
+ });
  
  section.querySelectorAll('input[name="hub-first-time"]').forEach(input => {
    input.addEventListener("change", () => {
@@ -199,6 +211,7 @@
      details.className = "hub-small";
      const descriptions = [item.size, ...item.extras];
      if (item.extraTopping) descriptions.push("Extra finishing touch");
+     if (item.noTopping) descriptions.push("No finishing touch");
      details.textContent = descriptions.join(" · ");
  
      const amount = document.createElement("div");
@@ -234,19 +247,22 @@
  
    const checked = Array.from(field("hub-add-ins").querySelectorAll("input:checked"));
    const extras = checked.map(input => input.value);
-   const extraTopping = finishingTouch.checked;
+   const noTopping = noFinishingTouch.checked;
+   const extraTopping = !noTopping && finishingTouch.checked;
  
    cart.push({
      name: item.name,
      size: option.label,
      extras,
      extraTopping,
+     noTopping,
      qty,
      unit: option.price + extras.length * option.mixInPrice + (extraTopping ? 1 : 0)
    });
  
    checked.forEach(input => { input.checked = false; });
    finishingTouch.checked = false;
+   noFinishingTouch.checked = false;
    field("hub-qty").value = "1";
    render();
  });
@@ -284,6 +300,7 @@
        `${index + 1}. ${item.name} — ${item.size} — Qty ${item.qty}` +
        (item.extras.length ? " — Extras: " + item.extras.join(", ") : "") +
        (item.extraTopping ? " — Extra finishing touch (+$1 per loaf)" : "") +
+       (item.noTopping ? " — No finishing touch" : "") +
        ` — ${money(item.unit * item.qty)}`
      ),
      field("hub-method").value === "Delivery" ? "Delivery Fee: $5.00" : "",
