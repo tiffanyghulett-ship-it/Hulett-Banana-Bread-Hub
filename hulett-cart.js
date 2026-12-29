@@ -65,6 +65,9 @@ style.textContent = `
   #hub-shop .hub-secret legend {font-weight:600;padding:0}
   #hub-shop .hub-secret .hub-checks {display:grid;gap:9px;margin:8px 0 4px}
   #hub-shop .hub-secret .hub-small {margin:0}
+  #hub-shop .hub-secret .hub-checks label {align-items:flex-start}
+  #hub-shop .hub-secret .hub-checks input {flex:none;margin-top:0.3em}
+  #hub-shop .hub-secret-description {display:block;font-size:.83rem;line-height:1.45;margin-top:3px;color:#603c29}
   #hub-shop button {border:0;background:#b78422;color:white;border-radius:99px;padding:13px 20px;font:700 .85rem Georgia,serif;cursor:pointer;margin-top:14px}
   #hub-shop .hub-remove {background:transparent;color:#603c29;text-decoration:underline;padding:4px;margin:0}
   #hub-shop .hub-item {border-bottom:1px solid #e9ddc9;padding:10px 0}
@@ -106,15 +109,15 @@ section.innerHTML = `
           <fieldset id="hub-secret-hazelnuts" hidden disabled>
             <legend>Hazelnut Preference</legend>
             <div class="hub-checks">
-              <label><input type="radio" name="hub-hazelnut-preference" value="Nutella"> Nutella</label>
-              <label><input type="radio" name="hub-hazelnut-preference" value="Signature Cinnamon Blend"> Signature Cinnamon Blend</label>
+              <label><input type="radio" name="hub-hazelnut-preference" value="Nutty Nutella Dream"><span><strong>Nutty Nutella Dream</strong><span class="hub-secret-description">Hazelnuts paired with creamy Nutella.</span></span></label>
+              <label><input type="radio" name="hub-hazelnut-preference" value="Nutty Cinnamon Bliss"><span><strong>Nutty Cinnamon Bliss</strong><span class="hub-secret-description">Hazelnuts paired with our Signature Cinnamon Blend.</span></span></label>
             </div>
           </fieldset>
           <fieldset id="hub-secret-raisins" hidden disabled>
             <legend>Raisin Preference</legend>
             <div class="hub-checks">
-              <label><input type="radio" name="hub-raisin-preference" value="Signature Cinnamon Blend"> Signature Cinnamon Blend</label>
-              <label><input type="radio" name="hub-raisin-preference" value="Classic (without cinnamon)"> Classic (without cinnamon)</label>
+              <label><input type="radio" name="hub-raisin-preference" value="Cinnamon Raisin Delight"><span><strong>Cinnamon Raisin Delight</strong><span class="hub-secret-description">Raisins paired with our Signature Cinnamon Blend.</span></span></label>
+              <label><input type="radio" name="hub-raisin-preference" value="Classic Raisin Delight"><span><strong>Classic Raisin Delight</strong><span class="hub-secret-description">Raisins without our Signature Cinnamon Blend.</span></span></label>
             </div>
           </fieldset>
         </div>
