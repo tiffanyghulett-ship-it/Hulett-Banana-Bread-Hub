@@ -55,9 +55,9 @@ style.textContent = `
   #hub-shop .hub-checks {display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
   #hub-shop .hub-checks label {font-weight:400;margin:0;display:flex;align-items:center;gap:6px}
   #hub-shop .hub-checks input {width:auto}
-  #hub-shop .hub-finishing-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #hub-shop .hub-finishing-options {display:grid;grid-template-columns:1fr}
   #hub-shop .hub-finishing-options label {align-items:flex-start;min-width:0}
-  #hub-shop .hub-finishing-options input {flex:none;margin-top:0.35em}
+  #hub-shop .hub-finishing-options input {flex:none;margin-top:0.35em;accent-color:#b78422}
   #hub-shop [hidden] {display:none !important}
   #hub-shop .hub-secret {border:1px solid #b78422;border-radius:14px;background:#fffdf8;padding:14px;margin:16px 0;color:#603c29}
   #hub-shop .hub-secret h3 {font:700 1.1rem Georgia,serif;margin:0 0 6px}
@@ -122,10 +122,11 @@ section.innerHTML = `
           </fieldset>
         </div>
  
-        <label id="hub-finishing-label">Add extra of your loaf's finishing touch for $1.00 more</label>
-        <div class="hub-checks hub-finishing-options" role="group" aria-labelledby="hub-finishing-label">
-          <label><input type="checkbox" id="hub-extra-topping"> Yes, add extra of my loaf's included finishing touch</label>
-          <label><input type="checkbox" id="hub-no-topping"> I prefer no finishing touch</label>
+        <label id="hub-finishing-label">Finishing Touch Preference</label>
+        <div class="hub-checks hub-finishing-options" role="radiogroup" aria-labelledby="hub-finishing-label">
+          <label><input type="radio" name="hub-finishing-touch" id="hub-included-topping" value="included" checked> Keep my loaf's included finishing touch</label>
+          <label><input type="radio" name="hub-finishing-touch" id="hub-extra-topping" value="extra"> Add extra finishing touch for $1.00 more</label>
+          <label><input type="radio" name="hub-finishing-touch" id="hub-no-topping" value="none"> I prefer no finishing touch</label>
         </div>
         <p class="hub-small">One complimentary finishing touch is included with all loaves. Selecting no finishing touch does not change the price.</p>
  
@@ -175,6 +176,7 @@ else document.body.appendChild(section);
 const field = id => section.querySelector("#" + id);
 const bread = field("hub-bread");
 const size = field("hub-size");
+const includedFinishingTouch = field("hub-included-topping");
 const finishingTouch = field("hub-extra-topping");
 const noFinishingTouch = field("hub-no-topping");
  
@@ -230,14 +232,7 @@ function updateSecretOptions() {
 field("hub-add-ins").addEventListener("change", updateSecretOptions);
 updateSecretOptions();
  
-// Neither selected means the loaf comes with its included finishing touch.
-// Customers may choose extra OR no finishing touch, never both.
-finishingTouch.addEventListener("change", () => {
-  if (finishingTouch.checked) noFinishingTouch.checked = false;
-});
-noFinishingTouch.addEventListener("change", () => {
-  if (noFinishingTouch.checked) finishingTouch.checked = false;
-});
+// The radio group allows exactly one finishing-touch preference at a time.
  
 section.querySelectorAll('input[name="hub-first-time"]').forEach(input => {
   input.addEventListener("change", () => {
@@ -267,6 +262,7 @@ function render() {
     const descriptions = [item.size, ...item.extras, ...item.secretPreferences];
     if (item.extraTopping) descriptions.push("Extra finishing touch");
     if (item.noTopping) descriptions.push("No finishing touch");
+    if (!item.extraTopping && !item.noTopping) descriptions.push("Included finishing touch");
     details.textContent = descriptions.join(" · ");
  
     const amount = document.createElement("div");
@@ -333,8 +329,7 @@ field("hub-add").addEventListener("click", () => {
  
   checked.forEach(input => { input.checked = false; });
   updateSecretOptions();
-  finishingTouch.checked = false;
-  noFinishingTouch.checked = false;
+  includedFinishingTouch.checked = true;
   field("hub-qty").value = "1";
   render();
 });
@@ -374,6 +369,7 @@ field("hub-send").addEventListener("click", () => {
       (item.secretPreferences.length ? " — Butters' Secret: " + item.secretPreferences.join("; ") : "") +
       (item.extraTopping ? " — Extra finishing touch (+$1 per loaf)" : "") +
       (item.noTopping ? " — No finishing touch" : "") +
+      (!item.extraTopping && !item.noTopping ? " — Included finishing touch" : "") +
       ` — ${money(item.unit * item.qty)}`
     ),
     field("hub-method").value === "Delivery" ? "Delivery Fee: $5.00" : "",
