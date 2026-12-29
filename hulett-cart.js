@@ -125,7 +125,7 @@ section.innerHTML = `
         <label id="hub-finishing-label">Finishing Touch Preference</label>
         <div class="hub-checks hub-finishing-options" role="radiogroup" aria-labelledby="hub-finishing-label">
           <label><input type="radio" name="hub-finishing-touch" id="hub-included-topping" value="included" checked> Keep my loaf's included finishing touch</label>
-          <label><input type="radio" name="hub-finishing-touch" id="hub-extra-topping" value="extra"> Add extra finishing touch for $1.00 more</label>
+          <label><input type="radio" name="hub-finishing-touch" id="hub-extra-topping" value="extra"> Add more of my loaf's finishing touch (+$1.00)</label>
           <label><input type="radio" name="hub-finishing-touch" id="hub-no-topping" value="none"> I prefer no finishing touch</label>
         </div>
         <p class="hub-small">One complimentary finishing touch is included with all loaves. Selecting no finishing touch does not change the price.</p>
